@@ -37,6 +37,15 @@ const BookingBody = t.Object({
 });
 
 const app = new Elysia()
+  .onRequest(({ set }) => {
+    // The API only returns JSON, so it can lock everything down.
+    set.headers["content-security-policy"] = "default-src 'none'; frame-ancestors 'none'";
+    set.headers["x-content-type-options"] = "nosniff";
+    set.headers["x-frame-options"] = "DENY";
+    set.headers["referrer-policy"] = "no-referrer";
+    set.headers["permissions-policy"] = "camera=(), microphone=(), geolocation=()";
+    set.headers["strict-transport-security"] = "max-age=63072000; includeSubDomains; preload";
+  })
   .use(
     cors({
       origin: (req) => {
