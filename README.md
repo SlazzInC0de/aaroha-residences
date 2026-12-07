@@ -4,8 +4,8 @@ An interactive 3D sales website for **AAROHA Residences**, a fictional pair of 3
 
 Visitors can orbit the site in 3D, pick any floor of either tower, open the floor to see its four homes, read a detailed plan of each home, walk through a 360° tour of two rooms and book a site visit. Booking a visit sends a real email through a Bun + Elysia backend over SMTP.
 
-**Live site:** _add your frontend URL here_
-**API:** _add your backend URL here_ (`GET /health`)
+**Live site:** https://aaroha-residences.vercel.app  
+**API:** https://aaroha-api.vercel.app (`GET /health`)
 
 ---
 
