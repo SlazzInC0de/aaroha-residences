@@ -15,8 +15,8 @@
     "nodemailer": "^10.6.4"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.5",
     "@types/nodemailer": "^8.0.2",
-    "bun-types": "^1.4.5",
-    "typescript": "^7.0.2"
+    "typescript": "5.9"
   }
 }
