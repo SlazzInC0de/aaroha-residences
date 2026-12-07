@@ -284,7 +284,7 @@ function LivingKitchen({ m, L }: { m: Mats; L: (typeof LIGHT)[Lighting] }) {
       </group>
 
       {/* Entry wall with art */}
-      <mesh position={[-1.6, 1.7, D / 2 - 0.02]} rotation-y={Math.PI} material={m.art1}>
+      <mesh position={[-1.6, 1.7, D / 2 - 0.035]} rotation-y={Math.PI} material={m.art1}>
         <planeGeometry args={[1.2, 1.5]} />
       </mesh>
       <Box p={[-1.6, 1.7, D / 2 - 0.01]} s={[1.3, 1.6, 0.02]} m={m.frame} cast={false} />
@@ -381,12 +381,13 @@ function TourCamera({ room }: { room: RoomId }) {
       camera.updateProjectionMatrix();
     };
   }, [camera]);
-  const pos: V3 = room === "living" ? [-0.9, 1.6, 2.85] : [0.2, 1.55, 2.3];
+  const pos: V3 = room === "living" ? [0.1, 1.6, 0.5] : [0.6, 1.55, 0.7];
   useEffect(() => {
     camera.position.set(...pos);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room, camera]);
-  const target: V3 = [pos[0], pos[1], pos[2] - 0.01];
+  // Living looks at the window; bedroom turns a little left so the bed is in view.
+  const target: V3 = room === "living" ? [pos[0], pos[1], pos[2] - 0.01] : [pos[0] - 0.006, pos[1] - 0.001, pos[2] - 0.008];
   return (
     <OrbitControls
       key={room}

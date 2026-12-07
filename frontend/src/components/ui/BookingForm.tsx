@@ -37,7 +37,11 @@ export function BookingForm({ unitId, compact = false }: { unitId?: string | nul
     if (!/^\+?[0-9\s-]{8,16}$/.test(data.phone)) errs.phone = "Use 8 to 16 digits, with an optional +.";
     if (!data.date || data.date < minDate) errs.date = "Pick a date from tomorrow onwards.";
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    const firstBad = Object.keys(errs)[0];
+    if (firstBad) {
+      (e.currentTarget.elements.namedItem(firstBad) as HTMLElement | null)?.focus();
+      return;
+    }
 
     setState({ kind: "sending" });
     try {

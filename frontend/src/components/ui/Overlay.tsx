@@ -150,6 +150,11 @@ export function FloorPicker() {
     return out;
   }, []);
 
+  useEffect(() => {
+    if (level === null) return;
+    document.querySelector(".picker__list .is-on")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [level, tower]);
+
   if (step !== "building") return null;
   const selUnits = level ? unitsOn(tower, level) : [];
 
@@ -274,7 +279,7 @@ export function FloorPanel() {
               <button
                 className={hoverUnitId === u.id ? "is-hot" : ""}
                 onMouseEnter={() => setHoverUnit(u.id)}
-                onMouseLeave={() => setHoverUnit(null)}
+                onFocus={() => setHoverUnit(u.id)}
                 onClick={() => openPlan(u.id)}
               >
                 <i style={{ background: STATUS_COLORS[u.status] }} />
@@ -291,6 +296,9 @@ export function FloorPanel() {
       </aside>
       {hu && (
         <div className="unitcard" role="dialog" aria-label={`${hu.id} details`}>
+          <button className="unitcard__close" onClick={() => setHoverUnit(null)} aria-label="Close details">
+            ×
+          </button>
           <div className="unitcard__head">
             <div>
               <p className="eyebrow">{hu.id}</p>

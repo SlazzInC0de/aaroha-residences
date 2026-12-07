@@ -96,7 +96,7 @@ export function FloorPlate({ tower, level }: { tower: TowerId; level: number }) 
         const isHover = hoverUnitId === u.id;
         const dim = step === "plan" && !isSel;
         const color = isSel ? "#f2c879" : STATUS_COLORS[u.status];
-        const opacity = isSel ? 0.55 : isHover ? 0.55 : dim ? 0.08 : 0.26;
+        const opacity = isSel ? 0.6 : isHover ? 0.62 : dim ? 0.08 : 0.4;
         return (
           <group key={u.id}>
             <mesh
@@ -106,9 +106,8 @@ export function FloorPlate({ tower, level }: { tower: TowerId; level: number }) 
                 setHoverUnit(u.id);
                 document.body.style.cursor = "pointer";
               }}
-              onPointerOut={(e) => {
-                if ((e.nativeEvent as PointerEvent).pointerType === "touch") return;
-                setHoverUnit(null);
+              onPointerOut={() => {
+                // The card stays open so the visitor can reach its button.
                 document.body.style.cursor = "";
               }}
               onClick={(e) => {

@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useStore } from "@/lib/store";
+import { ErrorBoundary } from "./ErrorBoundary";
 import {
   BookingModal,
   Crumbs,
@@ -21,7 +22,9 @@ export function Stage() {
   return (
     <section className={`stage stage--${step}`} aria-label="Interactive 3D model of AAROHA Residences">
       <div className="stage__canvas">
-        <Experience />
+        <ErrorBoundary>
+          <Experience />
+        </ErrorBoundary>
       </div>
       <Header />
       <Crumbs />

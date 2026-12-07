@@ -75,7 +75,10 @@ function Podium() {
 type Controls = React.ElementRef<typeof CameraControls>;
 
 function CameraRig() {
-  const controls = useThree((s) => s.controls) as unknown as Controls | null;
+  // After the 360° tour the default controls are briefly the tour's
+  // OrbitControls, so only use them once CameraControls is back.
+  const raw = useThree((s) => s.controls) as unknown as Controls | null;
+  const controls = raw && typeof raw.setLookAt === "function" ? raw : null;
   const step = useStore((s) => s.step);
   const tower = useStore((s) => s.tower);
   const level = useStore((s) => s.level);
@@ -93,7 +96,7 @@ function CameraRig() {
     const k = narrow ? 2.1 : 1;
 
     if (step === "building" && level === null) {
-      controls.setLookAt(narrow ? 0 : 35, 72 * k, 265 * k, narrow ? 0 : 14, 46, 0, animate);
+      controls.setLookAt(narrow ? 0 : 10, 72 * k, 265 * k, narrow ? 0 : -14, 46, 0, animate);
     } else if (step === "building" && level !== null) {
       const y = levelY(level) + FLOOR_H / 2;
       const side = t.x < 0 ? -1 : 1;
@@ -101,16 +104,15 @@ function CameraRig() {
       controls.setLookAt(t.x + side * 70 * k + shift, y + 22, t.z + 95 * k, t.x + shift, y, t.z, animate);
     } else if (step === "floor" && level !== null) {
       const y = levelY(level);
-      const shift = narrow ? 0 : -9;
-      controls.setLookAt(t.x + shift + 4, y + 58 * k, t.z + 40 * k, t.x + shift, y, t.z + 2, animate);
+      controls.setLookAt(t.x + 3, y + 66 * k, t.z + 46 * k, t.x, y, t.z + 2, animate);
     } else if (step === "plan" && level !== null) {
       const u = getUnit(unitId);
       if (u) {
         const rect = planRectToPlate(u.slot, { x: 0, y: 0, w: u.type.w, h: u.type.d });
         const y = levelY(level);
         // Frame the home slightly to the left so the plan panel does not cover it.
-        const off = narrow ? 0 : 9;
-        controls.setLookAt(t.x + rect.cx + off, y + 26, t.z + rect.cz + 22, t.x + rect.cx + off, y, t.z + rect.cz, animate);
+        const off = narrow ? 0 : 16;
+        controls.setLookAt(t.x + rect.cx + off, y + 38, t.z + rect.cz + 30, t.x + rect.cx + off, y, t.z + rect.cz, animate);
       }
     }
   }, [controls, step, tower, level, unitId]);
