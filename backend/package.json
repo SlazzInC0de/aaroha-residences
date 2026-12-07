@@ -1,0 +1,22 @@
+{
+  "name": "aaroha-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.3",
+    "elysia": "^1.4.32",
+    "nodemailer": "^10.6.4"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
+    "bun-types": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
