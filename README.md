@@ -70,7 +70,7 @@ Floors above lift away. Hover (or tap) a home for its type, carpet area, bedroom
 
 ```mermaid
 flowchart LR
-    subgraph Browser
+    subgraph BROWSER["Browser"]
       UI["Next.js 15 page<br/>overlay UI + zustand store"]
       R3F["React Three Fiber scene<br/>towers · floor plate · rooms"]
       DATA[("lib/data.ts<br/>unit types, room plans,<br/>inventory")]
@@ -80,7 +80,7 @@ flowchart LR
 
     UI -- "POST /api/booking (JSON)" --> API
 
-    subgraph Vercel Functions · Bun runtime
+    subgraph VERCEL["Vercel Functions · Bun runtime"]
       API["Elysia API<br/>schema validation · CORS<br/>honeypot · rate limit"]
     end
 
