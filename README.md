@@ -219,4 +219,6 @@ Libraries: Next.js, React, three.js, @react-three/fiber, @react-three/drei, zust
 
 <div align="center">
 <sub>The project name, address, prices, RERA number and inventory are invented for this assignment.<br/>Built by <b>Suryansh Verma</b>.</sub>
+<br/><br/>
+<sub>© 2026 Suryansh Verma. All rights reserved. This code is shared for evaluation only; please ask before reusing it.</sub>
 </div>
